@@ -33,6 +33,10 @@ const ALLOWED_EXACT = new Set([
   "/api/pets/player",
   "/api/pets/hatchery",
   "/api/pets/feed",
+  // Racing reads. /api/racing/pets serves both the authed stable and the
+  // public ?ids= lookup; the query string is stripped before matching.
+  "/api/racing/pets",
+  "/api/racing/races",
 ]);
 
 // Prefixes for endpoints with a path parameter — every entry ends in "/"

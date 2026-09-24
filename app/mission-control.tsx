@@ -13,7 +13,8 @@ import type { FishingGameState } from "@/lib/types";
 import { restoreVerdict, isRepairExhausted } from "@/lib/gear";
 import { suggestGear, deadSlotsWithoutOptions, describeEffects, type GearRecipe } from "@/lib/gear-advisor";
 import { buildLoadout, loadoutWarnings, emptyWoodsSlots, usableHands } from "@/lib/loadout";
-import { Sword, Package, Fish, AlertTriangle, Info, Lightbulb, ChevronRight } from "lucide-react";
+import { Sword, Package, Fish, AlertTriangle, Info, Lightbulb, ChevronRight, Flag } from "lucide-react";
+import type { RacingAdvice } from "@/lib/racing-advisor";
 import { recordRunAction, recordCastAction, getDungeonPerformanceAction, getPondYieldsAction } from "./actions";
 import { getMaxRunsPerDay, findDungeonInfo, isEventDungeon, isAwakeningActive, pickEntryTier, CLAIM_RECIPES, CLAIM_RECIPE_IDS, AWAKENING, FISHING } from "@/lib/game-data";
 import {
@@ -69,6 +70,8 @@ export interface MissionControlProps {
   handleVote: () => Promise<void>;
   hasVoted: boolean;
   refreshRunStats: () => void;
+  /** Null until the racing stable has been read. */
+  racing: RacingAdvice | null;
 }
 
 interface DungeonAlloc {
@@ -368,7 +371,7 @@ function loadLastRun(): string | null {
 
 /* ─── Component ────────────────────────────────────────────── */
 
-export function MissionControlPage({ giga, addLog, handleVote, hasVoted, refreshRunStats }: MissionControlProps) {
+export function MissionControlPage({ giga, addLog, handleVote, hasVoted, refreshRunStats, racing }: MissionControlProps) {
   const gigaRef = useRef(giga);
   gigaRef.current = giga;
 
@@ -2829,6 +2832,8 @@ export function MissionControlPage({ giga, addLog, handleVote, hasVoted, refresh
     ? `${fmt(currentEnergy)}E left of ${fmt(maxEnergy)}E`
     : `spends ${fmt(allocatedEnergy)}E of ${fmt(effectiveEnergy)}E`;
   const overBudget = allocatedEnergy > effectiveEnergy;
+  // A wallet with no Giglings gets no racing lines at all, not a nudge to hatch.
+  const hasRacingAdvice = !!racing && racing.stable.length > 0 && (racing.notes.length > 0 || racing.warnings.length > 0);
 
   return (
     <div className="anim-in space-y-6" style={{ maxWidth: 720 }}>
@@ -2841,7 +2846,7 @@ export function MissionControlPage({ giga, addLog, handleVote, hasVoted, refresh
       </div>
 
       {/* ── Advisor ── */}
-      {recommendation && (recommendation.notes.length > 0 || recommendation.warnings.length > 0) && (
+      {((recommendation && (recommendation.notes.length > 0 || recommendation.warnings.length > 0)) || hasRacingAdvice) && (
         <section
           className="p-4 rounded-lg"
           style={{ background: "var(--bg-raised)", border: "1px solid var(--border-accent)" }}
@@ -2851,12 +2856,14 @@ export function MissionControlPage({ giga, addLog, handleVote, hasVoted, refresh
               <Lightbulb size={15} style={{ color: "var(--gold)" }} />
               <span className="text-[14px] font-bold">Advisor</span>
             </div>
-            <span className="text-[11px] tabular-nums font-medium" style={{ color: "var(--text-dim)" }}>
-              plan spends {fmt(Math.floor(recommendation.totalSpend))}E &middot; {fmt(recommendation.leftover)}E left
-            </span>
+            {recommendation && (
+              <span className="text-[11px] tabular-nums font-medium" style={{ color: "var(--text-dim)" }}>
+                plan spends {fmt(Math.floor(recommendation.totalSpend))}E &middot; {fmt(recommendation.leftover)}E left
+              </span>
+            )}
           </div>
 
-          {recommendation.warnings.length > 0 && (
+          {recommendation && recommendation.warnings.length > 0 && (
             <div className="space-y-1.5 mb-2.5">
               {recommendation.warnings.map((w, i) => (
                 <div key={i} className="flex items-start gap-2 text-[12px]" style={{ color: "var(--red)" }}>
@@ -2867,6 +2874,7 @@ export function MissionControlPage({ giga, addLog, handleVote, hasVoted, refresh
             </div>
           )}
 
+          {recommendation && (
           <div className="space-y-1.5 mb-3">
             {recommendation.notes.map((n, i) => (
               <div key={i} className="flex items-start gap-2 text-[12px]" style={{ color: "var(--text-dim)" }}>
@@ -2875,7 +2883,32 @@ export function MissionControlPage({ giga, addLog, handleVote, hasVoted, refresh
               </div>
             ))}
           </div>
+          )}
 
+          {/* Racing spends no energy, so it sits beside the plan rather than
+              in it, and the Run Plan never enters a race: that's an onchain
+              transaction on giglingracing.com. */}
+          {racing && hasRacingAdvice && (
+            <div className="space-y-1.5 mb-3 pt-2.5" style={{ borderTop: recommendation ? "1px solid var(--border)" : undefined }}>
+              <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em]" style={{ color: "var(--text-faint)" }}>
+                <Flag size={12} /> Racing
+              </div>
+              {racing.warnings.map((w, i) => (
+                <div key={`w${i}`} className="flex items-start gap-2 text-[12px]" style={{ color: "var(--red)" }}>
+                  <AlertTriangle size={13} className="shrink-0 mt-[2px]" />
+                  <span style={{ lineHeight: 1.5 }}>{w}</span>
+                </div>
+              ))}
+              {racing.notes.map((n, i) => (
+                <div key={`n${i}`} className="flex items-start gap-2 text-[12px]" style={{ color: "var(--text-dim)" }}>
+                  <span className="shrink-0 mt-[1px]" style={{ color: "var(--gold)" }}>&bull;</span>
+                  <span style={{ lineHeight: 1.5 }}>{n}</span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {recommendation && (
           <button
             onClick={applyRecommendation}
             disabled={executing}
@@ -2888,6 +2921,7 @@ export function MissionControlPage({ giga, addLog, handleVote, hasVoted, refresh
           >
             Apply recommendation
           </button>
+          )}
         </section>
       )}
 

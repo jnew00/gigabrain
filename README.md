@@ -25,6 +25,7 @@ Gigaverse's fair play rules [explicitly allow](https://docs.gigaverse.io/general
 - **Energy advisor** — allocates your daily energy across dungeons and fishing by value-per-energy, warns when you're capped and wasting regen, and knows when to claim ROM energy instead of dusting it.
 - **Skill advisor** — recommended upgrade paths per tree (combat tuned to how the auto-battler plays, fishing tuned to the card AI), one-click batch apply, respec flagged with the math when your allocation fights the build.
 - **Hatchery advisor** — holds every incubating egg at full temperature and comfort, funding comfort first because quality is banked as the egg progresses and cannot be recovered later. Plans the cheapest faction dust route to a guaranteed faction trait (119 dust spread across seven ladders, against 290 for one named faction), turns material shortfalls into a runnable Vilhelm trade, and alerts when an egg is ready to hatch, stalled cold, or about to hatch factionless.
+- **Racing advisor** — reads your Gigling stable (races left today, cooldowns, career count toward the 40-race duel unlock and the 60-race retirement) and prices every open race you can join with ELO-based finish odds and, for stakes races, expected ETH after fees. ELO is the only signal that predicted finishes in 1,157 recent races; stats and distance added nothing measurable on top of it. Entering a race is an onchain transaction, so each pick links to giglingracing.com.
 - **Intel** — enemy move patterns, run history, win rates, and loot totals persisted per wallet.
 
 ## Quickstart

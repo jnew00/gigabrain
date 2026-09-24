@@ -28,6 +28,7 @@ import type {
 import { normalizeFishingState, normalizeActionResponse, pendingCatchCards } from "./fishing-state";
 import { pondById } from "./ponds";
 import { HATCHERY_FALLBACK_CONFIG, readHatcheryConfig, type HatcheryConfig } from "./hatchery";
+import { collectRaces, collectRacingPets, joinableRaces, type OpenRace, type RacingPet } from "./racing";
 import { indexGearDefs, type GearItemDef } from "./gear";
 const STORAGE_KEY = "giga-auth";
 
@@ -184,6 +185,11 @@ export function useGigaverse() {
    */
   const [gearDefs, setGearDefs] = useState<Record<number, GearItemDef>>({});
   const [pets, setPets] = useState<unknown>(null);
+  // Racing: null until the first read, so "no Giglings" and "not loaded" differ.
+  const [racingPets, setRacingPets] = useState<RacingPet[] | null>(null);
+  const [racingRaces, setRacingRaces] = useState<OpenRace[]>([]);
+  const [racingEntrants, setRacingEntrants] = useState<Map<number, RacingPet>>(new Map());
+  const [racingError, setRacingError] = useState<string | null>(null);
   const [hatcheryConfig, setHatcheryConfig] = useState<HatcheryConfig>(
     HATCHERY_FALLBACK_CONFIG
   );
@@ -368,6 +374,9 @@ export function useGigaverse() {
     setItemNames({});
     setItemInfo({});
     setEnemyNames({});
+    setRacingPets(null);
+    setRacingRaces([]);
+    setRacingEntrants(new Map());
     setError(null);
     clearAuth();
   }, []);
@@ -811,6 +820,39 @@ export function useGigaverse() {
     [token]
   );
 
+  /**
+   * Read the racing stable and the open races.
+   *
+   * `/api/racing/pets` is the authed read of this wallet's Giglings, with the
+   * daily counters. `/api/racing/races` is public and answers at most 200 of the
+   * newest races, about a day's worth on 2026-09-23, so an open race older than
+   * that is missed. The runners already seated in a joinable race are then read
+   * by id so their ELO can price the seat.
+   */
+  const fetchRacing = useCallback(async () => {
+    if (!token || !address) return;
+    try {
+      const [petsRes, racesRes] = await Promise.all([
+        proxy<unknown>("/api/racing/pets", token),
+        proxy<unknown>("/api/racing/races?limit=200", token),
+      ]);
+      const mine = collectRacingPets(petsRes);
+      const races = collectRaces(racesRes);
+      const ids = [...new Set(joinableRaces(races, address).flatMap((r) => r.entries.map((e) => e.petId)))];
+      const entrants = new Map<number, RacingPet>();
+      for (let i = 0; i < ids.length; i += 50) {
+        const res = await proxy<unknown>(`/api/racing/pets?ids=${ids.slice(i, i + 50).join(",")}`, token).catch(() => null);
+        for (const p of collectRacingPets(res)) entrants.set(p.id, p);
+      }
+      setRacingPets(mine);
+      setRacingRaces(races);
+      setRacingEntrants(entrants);
+      setRacingError(null);
+    } catch (e) {
+      setRacingError(e instanceof Error ? e.message : "Racing read failed");
+    }
+  }, [token, address]);
+
   /** Fetch current fishing game state */
   const fetchFishingState = useCallback(async () => {
     if (!token || !address) return null;
@@ -1150,6 +1192,10 @@ export function useGigaverse() {
     vendorListings,
     pets,
     hatcheryConfig,
+    racingPets,
+    racingRaces,
+    racingEntrants,
+    racingError,
     restoringSession,
     // Actions
     connect,
@@ -1167,6 +1213,7 @@ export function useGigaverse() {
     fishingAction,
     sellFish,
     fetchHatchery,
+    fetchRacing,
     hatcheryStep,
     hatcheryInfluence,
     levelUpSkill,

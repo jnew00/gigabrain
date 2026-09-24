@@ -8,7 +8,7 @@ import { authenticateWithSignature, recordRunAction, getRunStatsAction, getDunge
 import { useLoginWithAbstract, useAbstractClient } from "@abstract-foundation/agw-react";
 import { useAccount, useSignMessage, useReadContract } from "wagmi";
 import { ABSTRACT_VOTING_ADDRESS, ABSTRACT_VOTING_ABI, GIGAVERSE_APP_ID } from "@/lib/voting-contract";
-import { Sword, Skull, BarChart3, HardDrive, Package, Star, ScrollText, X, Vote, Fish, Rocket, Heart, Copy, Egg } from "lucide-react";
+import { Sword, Skull, BarChart3, HardDrive, Package, Star, ScrollText, X, Vote, Fish, Rocket, Heart, Copy, Egg, Flag } from "lucide-react";
 import { MissionControlPage } from "./mission-control";
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import type { Player, DungeonAction, DungeonActionResponse, RomEntity, FishingCard, FishingGameData } from "@/lib/types";
@@ -22,6 +22,8 @@ import {
 import { nodeIdForGame } from "@/lib/fishing-state";
 import { buildSkillAdvice } from "@/lib/skill-advisor";
 import { buildHatcheryAdvice, type EggPlan } from "@/lib/hatchery-advisor";
+import { buildRacingAdvice, type RacingAdvice } from "@/lib/racing-advisor";
+import { RacingPage } from "./racing";
 import {
   FACTION_DUSTS,
   MAX_INFLUENCES,
@@ -603,7 +605,7 @@ export default function Home() {
   const [connected, setConnected] = useState(false);
   const [log, setLog] = useState<{ id: number; text: string }[]>([]);
   const logIdRef = useRef(0);
-  const [activePage, setActivePage] = useState<"mission" | "dungeon" | "stats" | "roms" | "fishing" | "world" | "hatchery">("mission");
+  const [activePage, setActivePage] = useState<"mission" | "dungeon" | "stats" | "roms" | "fishing" | "world" | "hatchery" | "racing">("mission");
   const [flyout, setFlyout] = useState<"skills" | "log" | "support" | null>(null);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [railExpanded, setRailExpanded] = useState(false);
@@ -1205,6 +1207,35 @@ export default function Home() {
     });
   }, [giga.pets, giga.itemBalances, giga.hatcheryConfig, fateTarget]);
 
+  // Racing loads with the session: the Mission Control advisor and the rail
+  // badge both need it before the Racing page is ever opened.
+  const { token: gigaToken, address: gigaAddress, fetchRacing } = giga;
+  useEffect(() => {
+    if (gigaToken && gigaAddress) fetchRacing();
+  }, [gigaToken, gigaAddress, fetchRacing]);
+
+  // Readiness and reset countdowns move with the clock, not with the data.
+  const [nowSec, setNowSec] = useState(() => Math.floor(Date.now() / 1000));
+  useEffect(() => {
+    const t = setInterval(() => setNowSec(Math.floor(Date.now() / 1000)), 30_000);
+    return () => clearInterval(t);
+  }, []);
+
+  const racing = useMemo<RacingAdvice | null>(() => {
+    if (!giga.racingPets) return null;
+    return buildRacingAdvice({
+      pets: giga.racingPets,
+      races: giga.racingRaces,
+      entrants: giga.racingEntrants,
+      address: giga.address,
+      nowSec,
+      juiced: eng?.isPlayerJuiced ?? false,
+    });
+  }, [giga.racingPets, giga.racingRaces, giga.racingEntrants, giga.address, nowSec, eng?.isPlayerJuiced]);
+
+  // Giglings that can take a race right now.
+  const racingBadge = racing?.readyNow.length ?? 0;
+
   // The badge counts eggs that need a hand: ready to hatch, or stalled cold.
   // A merely-imperfect egg is not an interruption.
   const hatcheryBadge = hatchery.readyToHatch.length +
@@ -1654,6 +1685,7 @@ export default function Home() {
               { id: "roms" as const, icon: HardDrive, label: "ROMs", badge: 0 },
               { id: "world" as const, icon: Package, label: "Pots & Chests", badge: worldBadge },
               { id: "hatchery" as const, icon: Egg, label: "Hatchery", badge: hatcheryBadge },
+              { id: "racing" as const, icon: Flag, label: "Racing", badge: racingBadge },
             ] as const).map((item) => {
               const Icon = item.icon;
               const active = activePage === item.id && !flyout;
@@ -2034,6 +2066,7 @@ export default function Home() {
               handleVote={handleVote}
               hasVoted={hasVoted}
               refreshRunStats={refreshRunStats}
+              racing={racing}
             />
           )}
 
@@ -2080,6 +2113,11 @@ export default function Home() {
               setFateTarget={setFateTarget}
               addLog={addLog}
             />
+          )}
+
+          {/* ── Racing Page ── */}
+          {activePage === "racing" && (
+            <RacingPage giga={giga} advice={racing} nowSec={nowSec} />
           )}
 
           {/* ── Dungeon Page ── */}
