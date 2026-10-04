@@ -47,3 +47,6 @@ next-env.d.ts
 
 # AI tooling caches
 .impeccable/
+
+# Archify diagram output (local, regenerated on demand)
+.archify/

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "GigaBrain System Overview",
+    "output": ".archify/architecture-gigabrain-overview-20261003-200745/gigabrain-overview.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "git@github.com:jnew00/gigabrain.git",
+      "link_mode": "local-only",
+      "revision": "227e3fc6c9d56a928a1772467816671ff53abe1d"
+    }
+  },
+  "components": [
+    { "id": "player", "type": "external", "label": "Player", "sublabel": "Browser tab", "pos": [40, 320], "size": [120, 60], "sources": [{ "path": "app/page.tsx", "line": 580, "label": "Home page" }] },
+    { "id": "ui", "type": "frontend", "label": "Dashboard UI", "sublabel": "Run Plan + panels", "pos": [230, 320], "size": [150, 60], "sources": [{ "path": "app/page.tsx", "line": 580, "label": "Home" }, { "path": "app/mission-control.tsx", "line": 1799, "label": "auto-battle loop" }, { "path": "app/racing.tsx", "line": 35, "label": "RacingPage" }] },
+    { "id": "engines", "type": "backend", "label": "Decision engines", "sublabel": "battle, fishing, advisors", "pos": [230, 170], "size": [150, 60], "sources": [{ "path": "lib/auto-battle.ts", "line": 511, "label": "pickBestAction" }, { "path": "lib/fishing-ai.ts", "line": 433, "label": "pickBestCard" }, { "path": "lib/energy-advisor.ts", "line": 141, "label": "buildRecommendation" }] },
+    { "id": "hook", "type": "frontend", "label": "useGigaverse", "sublabel": "game state + JWT", "pos": [470, 320], "size": [140, 60], "tag": "localStorage", "sources": [{ "path": "lib/use-gigaverse.ts", "line": 33, "end_line": 66, "label": "JWT in localStorage" }, { "path": "lib/use-gigaverse.ts", "line": 120, "end_line": 143, "label": "proxy() fetch" }] },
+    { "id": "proxy", "type": "security", "label": "API proxy", "sublabel": "/api/proxy allowlist", "pos": [720, 320], "size": [140, 60], "tag": "no token stored", "sources": [{ "path": "app/api/proxy/route.ts", "line": 9, "label": "endpoint allowlist" }, { "path": "app/api/proxy/route.ts", "line": 70, "end_line": 85, "label": "token + allowlist checks" }, { "path": "app/api/proxy/route.ts", "line": 101, "label": "forward upstream" }] },
+    { "id": "actions", "type": "backend", "label": "Server actions", "sublabel": "auth + run records", "pos": [720, 170], "size": [140, 60], "sources": [{ "path": "app/actions.ts", "line": 19, "label": "recordRunAction" }, { "path": "app/actions.ts", "line": 113, "end_line": 125, "label": "authenticateWithSignature" }] },
+    { "id": "db", "type": "database", "label": "Neon Postgres", "sublabel": "run + cast history", "pos": [720, 20], "size": [140, 60], "tag": "optional", "sources": [{ "path": "lib/run-db.ts", "line": 11, "end_line": 14, "label": "DATABASE_URL pool" }, { "path": "lib/run-db.ts", "line": 36, "label": "run_history" }, { "path": "lib/run-db.ts", "line": 57, "label": "cast_history" }] },
+    { "id": "gigaverse", "type": "external", "label": "gigaverse.io", "sublabel": "game API", "pos": [960, 320], "size": [130, 60], "sources": [{ "path": "app/api/proxy/route.ts", "line": 4, "label": "BASE_URL" }, { "path": "app/actions.ts", "line": 125, "label": "/api/user/auth" }] },
+    { "id": "agw", "type": "security", "label": "Abstract Global Wallet", "sublabel": "signs login + votes", "pos": [230, 470], "size": [150, 60], "sources": [{ "path": "app/providers.tsx", "line": 6, "end_line": 12, "label": "AbstractWalletProvider" }, { "path": "app/page.tsx", "line": 781, "label": "signMessageAsync" }] },
+    { "id": "chain", "type": "cloud", "label": "Abstract Portal", "sublabel": "voting contract", "pos": [470, 470], "size": [140, 60], "sources": [{ "path": "lib/voting-contract.ts", "line": 4, "end_line": 6, "label": "contract + app id" }, { "path": "app/page.tsx", "line": 758, "label": "voteForApp write" }] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Player browser", "wraps": ["engines", "ui", "hook"] },
+    { "kind": "security-group", "label": "Next.js server routes", "wraps": ["proxy", "actions"] }
+  ],
+  "connections": [
+    { "id": "player-to-ui", "from": "player", "to": "ui", "label": "clicks", "variant": "emphasis" },
+    { "id": "ui-to-hook", "from": "ui", "to": "hook", "label": "calls", "variant": "emphasis" },
+    { "id": "hook-to-proxy", "from": "hook", "to": "proxy", "label": "x-giga-token", "variant": "emphasis" },
+    { "id": "proxy-to-gigaverse", "from": "proxy", "to": "gigaverse", "label": "allowlisted", "variant": "emphasis" },
+    { "id": "ui-to-engines", "from": "ui", "to": "engines", "label": "pick move", "fromSide": "top", "toSide": "bottom" },
+    { "id": "ui-to-actions", "from": "ui", "to": "actions", "label": "server action", "fromSide": "right", "toSide": "left", "via": [[425, 350], [425, 200]] },
+    { "id": "actions-to-db", "from": "actions", "to": "db", "label": "SQL", "fromSide": "top", "toSide": "bottom" },
+    { "id": "actions-to-gigaverse", "from": "actions", "to": "gigaverse", "label": "wallet auth", "variant": "security", "fromSide": "right", "toSide": "top" },
+    { "id": "ui-to-agw", "from": "ui", "to": "agw", "label": "sign", "variant": "security", "fromSide": "bottom", "toSide": "top" },
+    { "id": "agw-to-chain", "from": "agw", "to": "chain", "label": "voteForApp tx", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Primary path", "items": ["Player click in the dashboard calls useGigaverse", "The hook POSTs to /api/proxy with the JWT in x-giga-token", "The proxy checks method and allowlist, then forwards to gigaverse.io"] },
+    { "dot": "rose", "title": "Trust boundaries", "items": ["JWT lives in browser localStorage, never stored server-side", "Proxy rejects endpoints outside its exact and prefix allowlist", "No private keys; signing stays in Abstract Global Wallet"] },
+    { "dot": "emerald", "title": "Decision logic", "items": ["Battle, fishing and advisor engines are pure lib functions", "They run in the browser and feed the Run Plan loop", "Racing picks link out to giglingracing.com for the onchain entry"] },
+    { "dot": "amber", "title": "Persistence", "items": ["Neon history is opt-in via DATABASE_URL", "Tables run_history and cast_history, keyed by lowercased wallet", "Without a database, everything but history tuning works"] }
+  ]
+}
