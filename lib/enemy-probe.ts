@@ -16,7 +16,7 @@ import type { CombatMove, EnemyCharges } from "./enemy-predict";
 
 const FLAG = "giga-probe-enemy";
 
-export interface ProbeRow {
+interface ProbeRow {
   enemyId: number;
   room: number;
   /** Enemy charges observed before the move, when readable. */
@@ -52,7 +52,7 @@ declare global {
   var __gigaProbe: ProbeApi | undefined;
 }
 
-export function probeEnabled(): boolean {
+function probeEnabled(): boolean {
   if (typeof window === "undefined") return false;
   try {
     return localStorage.getItem(FLAG) === "1";

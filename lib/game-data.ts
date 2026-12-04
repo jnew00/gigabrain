@@ -19,7 +19,7 @@ export interface DungeonInfo {
   eventOnly?: boolean;
 }
 
-export const DUNGEON_INFO: DungeonInfo[] = [
+const DUNGEON_INFO: DungeonInfo[] = [
   {
     match: "underhaul",
     name: "Underhaul",
@@ -182,22 +182,7 @@ export const FISHING = {
   juicedMaxCastsPerDay: 20,
 } as const;
 
-/**
- * Cheapest available unit price, in ETH, from a marketplace listing set.
- *
- * Listings arrive unsorted and some are exhausted (UINT256_CID 0) while still
- * being returned, so both have to be handled before taking a floor.
- */
-export function listingFloorEth(
-  listings: { ETH_MINT_PRICE_CID: number; UINT256_CID: number }[] | undefined
-): { eth: number; qty: number } | null {
-  const live = (listings ?? []).filter((l) => (l.UINT256_CID ?? 0) > 0);
-  if (!live.length) return null;
-  const cheapest = live.reduce((a, b) => (b.ETH_MINT_PRICE_CID < a.ETH_MINT_PRICE_CID ? b : a));
-  return { eth: cheapest.ETH_MINT_PRICE_CID / 1e18, qty: cheapest.UINT256_CID };
-}
-
-export const POT_ENERGY_COST = 5;
+const POT_ENERGY_COST = 5;
 
 /**
  * Every recipe that is a free or near-free periodic claim.
@@ -252,10 +237,3 @@ export const CLAIM_RECIPES: ClaimRecipe[] = [
 export const CLAIM_RECIPE_IDS = Object.fromEntries(
   CLAIM_RECIPES.map((r) => [r.key, r.id])
 ) as Record<ClaimRecipe["key"], string>;
-
-export const ENERGY = {
-  baseDaily: 240,
-  juicedDaily: 420,
-  baseRegenPerHour: 10,
-  juicedRegenPerHour: 17.5,
-} as const;

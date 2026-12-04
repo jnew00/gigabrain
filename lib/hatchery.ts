@@ -22,8 +22,6 @@
 // rather than this file. The fallbacks below are what that endpoint returned on
 // 2026-08-11 and exist only so the advisor still runs before static data loads.
 
-/* ─── Bounds ────────────────────────────────────────────────── */
-
 export interface StatConfig {
   minValue: number;
   maxValue: number;
@@ -89,8 +87,6 @@ export function readHatcheryConfig(staticData: unknown): HatcheryConfig {
     temperature: stat(wire?.temperatureConfig, f.temperature),
   };
 }
-
-/* ─── Materials ─────────────────────────────────────────────── */
 
 export type EggStat = "temperature" | "comfort";
 
@@ -201,8 +197,6 @@ export const EGGSPEDITORS: Eggspeditor[] = [
   { itemId: 589, name: "Eggspeditor 5", qualityFloor: 90 },
 ];
 
-/* ─── Fate ──────────────────────────────────────────────────── */
-
 export interface FactionDust {
   factionId: number;
   faction: string;
@@ -265,11 +259,9 @@ export function influenceTarget(
 /** Influences that together guarantee a faction trait (20 x 4.75% + 20 x 0.25%). */
 export const MAX_INFLUENCES = 20;
 /** Chance of the fed faction added per influence. */
-export const FACTION_PCT_PER_INFLUENCE = 4.75;
-/** Chance of Gigus added per influence, whichever dust was used. */
-export const GIGUS_PCT_PER_INFLUENCE = 0.25;
+const FACTION_PCT_PER_INFLUENCE = 4.75;
 /** The 1st influence of any one faction costs this much of its dust. */
-export const FIRST_INFLUENCE_COST = 5;
+const FIRST_INFLUENCE_COST = 5;
 
 /**
  * Dust cost of the `nth` influence bought with a single faction's dust.
@@ -290,7 +282,7 @@ export function influenceLadderCost(count: number): number {
   return total;
 }
 
-export interface FateBuy {
+interface FateBuy {
   factionId: number;
   faction: string;
   itemId: number;
@@ -411,8 +403,6 @@ export function planFate(input: FatePlanInput): FatePlan {
   };
 }
 
-/* ─── Reading an egg out of the API ─────────────────────────── */
-
 /**
  * An item cost the game itself quotes, rather than one this app worked out.
  *
@@ -428,7 +418,7 @@ export interface StatRequirement {
 }
 
 /** What the game says about Fate on one egg, beyond the influences fed. */
-export interface FateStatus {
+interface FateStatus {
   /** Influence cap for this egg — 20 on every egg read so far */
   max: number;
   /** Dust cost of the next influence per faction, quoted by the game */
@@ -493,7 +483,7 @@ export interface EggState {
   raw: unknown;
 }
 
-export type EggField = "temperature" | "comfort" | "progress" | "quality" | "fate";
+type EggField = "temperature" | "comfort" | "progress" | "quality" | "fate";
 
 /**
  * Pull a number out of an unknown object by matching key names.
@@ -624,8 +614,6 @@ export function findFate(source: unknown): Record<number, number> {
   }
   return out;
 }
-
-/* ─── The incubation block ──────────────────────────────────── */
 
 /**
  * `data.hatcheryStatus`, as `/api/pets/player?id={address}` returned it on

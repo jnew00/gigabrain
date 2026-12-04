@@ -20,7 +20,7 @@
 // a reset recipe and 13 do not. So it has to be read per item, never inferred
 // from the slot.
 
-export interface GearRepairCost {
+interface GearRepairCost {
   INPUT_ID_CID_array?: number[];
   INPUT_AMOUNT_CID_array?: number[];
   RESET_INPUT_ID_CID_array?: number[];
@@ -28,7 +28,7 @@ export interface GearRepairCost {
 }
 
 /** One rarity's worth of triggered effects. Index 0 is the base rarity. */
-export interface GearEffectTier {
+interface GearEffectTier {
   effects?: {
     triggerType?: string;
     durabilityChange?: number;

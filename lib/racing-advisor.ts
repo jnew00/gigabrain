@@ -23,9 +23,9 @@ import {
 } from "./racing";
 
 /** Career races left at which a Gigling gets a retirement warning. */
-export const RETIRE_WARNING_RACES = 5;
+const RETIRE_WARNING_RACES = 5;
 
-export interface StableEntry {
+interface StableEntry {
   pet: RacingPet;
   readiness: Readiness;
   profile: ReturnType<typeof statProfile>;
@@ -33,7 +33,7 @@ export interface StableEntry {
   canDuel: boolean;
 }
 
-export interface Runner {
+interface Runner {
   petId: number;
   elo: number;
   mine: boolean;
@@ -41,7 +41,7 @@ export interface Runner {
   unknown: boolean;
 }
 
-export interface RaceOption {
+interface RaceOption {
   race: OpenRace;
   pet: RacingPet;
   /** Everyone in the race once the pick takes a seat, empty seats included. */
@@ -93,7 +93,7 @@ export function formatCountdown(untilSec: number, nowSec: number): string {
 }
 
 /** Price one of my Giglings into one open race. */
-export function priceSeat(
+function priceSeat(
   race: OpenRace,
   pet: RacingPet,
   entrants: Map<number, RacingPet>,

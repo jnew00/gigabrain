@@ -2,7 +2,7 @@
 
 import type { PondEntryTier } from "./ponds";
 
-export interface MoveStats {
+interface MoveStats {
   startingATK: number;
   startingDEF: number;
   currentATK: number;
@@ -11,19 +11,19 @@ export interface MoveStats {
   maxCharges: number;
 }
 
-export interface HealthOrShield {
+interface HealthOrShield {
   current: number;
   starting: number;
   currentMax: number;
   startingMax: number;
 }
 
-export interface StatValue {
+interface StatValue {
   current: number;
   starting: number;
 }
 
-export interface Equipment {
+interface Equipment {
   docId: string;
   RARITY_CID: number;
   UINT256_CID: number;
@@ -65,7 +65,7 @@ export interface LootOption {
 }
 
 /** Affix carried by an Awakening enemy — "Searing", "Bladebreaker", etc. */
-export interface EnemyBuff {
+interface EnemyBuff {
   id: string;
   name: string;
   description: string;
@@ -78,7 +78,7 @@ export interface EnemyBuff {
  * MOVE_STATS. Higher tiers roll higher, which is what makes them dangerous —
  * base ATK/DEF are unchanged.
  */
-export interface RolledEnemyStats {
+interface RolledEnemyStats {
   evasion: number;
   block: number;
   lck: number;
@@ -115,7 +115,7 @@ export interface EnemyPathOption {
   };
 }
 
-export interface RunData {
+interface RunData {
   _id: string;
   DUNGEON_ID_CID: number;
   userId: string;
@@ -137,7 +137,7 @@ export interface RunData {
   updatedAt: string;
 }
 
-export interface DungeonEntity {
+interface DungeonEntity {
   _id: string;
   docId: string;
   LEVEL_CID: number;
@@ -173,12 +173,7 @@ export interface DungeonActionResponse {
   gameItemBalanceChanges?: { id: number; amount: number }[];
 }
 
-export interface UserMeResponse {
-  address: string;
-  canEnterGame: boolean;
-}
-
-export interface EnergyParsedData {
+interface EnergyParsedData {
   energy: number;
   energyValue: number;
   maxEnergy: number;
@@ -188,7 +183,7 @@ export interface EnergyParsedData {
   isPlayerJuiced: boolean;
 }
 
-export interface EnergyEntity {
+interface EnergyEntity {
   docId: string;
   createdAt: string;
   updatedAt: string;
@@ -201,7 +196,7 @@ export interface EnergyResponse {
   entities: EnergyEntity[];
 }
 
-export interface RomFactoryStats {
+interface RomFactoryStats {
   tier: string;
   memory: string;
   faction: string;
@@ -233,7 +228,7 @@ export interface RomsResponse {
   entities: RomEntity[];
 }
 
-export interface GameItemEntity {
+interface GameItemEntity {
   docId: string;
   NAME_CID: string;
   ID_CID?: string;
@@ -243,7 +238,7 @@ export interface GameItemsResponse {
   entities: GameItemEntity[];
 }
 
-export interface DayProgressEntity {
+interface DayProgressEntity {
   _id: string;
   docId: string;
   UINT256_CID: number;
@@ -253,7 +248,7 @@ export interface DayProgressEntity {
   DOC_TYPE_CID: string;
 }
 
-export interface DungeonEntryTier {
+interface DungeonEntryTier {
   name: string;
   tier: number;
   inputItems: number[];
@@ -265,7 +260,7 @@ export interface DungeonEntryTier {
   jackpotItemId: number;
 }
 
-export interface TodayDungeonData {
+interface TodayDungeonData {
   ID_CID: number;
   NAME_CID: string;
   ENERGY_CID: number;
@@ -281,7 +276,7 @@ export interface DungeonTodayResponse {
   dungeonDataEntities: TodayDungeonData[];
 }
 
-export interface AccountEntity {
+interface AccountEntity {
   _id: string;
   docId: string;
   tableName: string;
@@ -290,7 +285,7 @@ export interface AccountEntity {
   updatedAt: string;
 }
 
-export interface NoobEntity {
+interface NoobEntity {
   docId: string;
   tableName: string;
   LEVEL_CID: number;
@@ -305,7 +300,7 @@ export interface AccountResponse {
   checkpointProgress: unknown[];
 }
 
-export interface EnemyEntity {
+interface EnemyEntity {
   docId: string;
   ID_CID: string;
   NAME_CID: string;
@@ -315,7 +310,7 @@ export interface EnemyEntity {
   MOVE_STATS_CID_array: number[];
 }
 
-export interface OffchainGameItem {
+interface OffchainGameItem {
   ID_CID: number;
   docId: string;
   NAME_CID: string;
@@ -344,7 +339,7 @@ export interface RecipeEntity {
   TAG_CID_array: string[];
 }
 
-export interface PlayerRecipeEntity {
+interface PlayerRecipeEntity {
   docId: string;
   ID_CID: string;               // e.g. "Recipe#700000"
   END_TIMESTAMP_CID: number;    // when recipe was last completed (unix timestamp)
@@ -371,7 +366,7 @@ export interface OffchainStaticResponse {
   currentDay?: number;
 }
 
-export interface GearInstance {
+interface GearInstance {
   docId: string;
   GAME_ITEM_ID_CID: number;
   OWNER_CID: string;
@@ -389,7 +384,7 @@ export interface GearInstancesResponse {
 
 // Shape is best-effort — captured GET only; fields probed defensively
 
-export interface VendorListingEntity {
+interface VendorListingEntity {
   docId?: string;
   ID_CID?: string;
   NAME_CID?: string;
@@ -408,7 +403,7 @@ export interface VendorListingsResponse {
   entities?: VendorListingEntity[];
 }
 
-export interface GigaJuiceData {
+interface GigaJuiceData {
   isJuiced: boolean;
   juicedSeconds: number;
   TIMESTAMP_CID: number;  // expiry unix timestamp
@@ -454,7 +449,7 @@ export interface SkillProgressResponse {
   entities?: SkillProgressEntity[];
 }
 
-export interface ItemBalanceEntity {
+interface ItemBalanceEntity {
   docId: string;
   ID_CID: string;
   PLAYER_CID: string;
@@ -478,7 +473,7 @@ export interface FishingCard {
   earnable: boolean;
 }
 
-export interface CaughtFish {
+interface CaughtFish {
   gameItemId: number;
   name: string;
   rarity: number;
@@ -497,7 +492,7 @@ export interface CaughtFish {
 }
 
 /** Exactly what the API sends. Normalised into `CaughtFish` at the boundary. */
-export interface WireCaughtFish extends Omit<CaughtFish, "currencyEarned"> {
+interface WireCaughtFish extends Omit<CaughtFish, "currencyEarned"> {
   seaweedEarned: number;
 }
 
@@ -608,23 +603,6 @@ export interface WireFishingGameState extends Omit<FishingGameState, "gameState"
   exchangeRates?: WireFishExchangeRate[];
 }
 
-export type FishingAction = "start_run" | "play_cards" | "loot";
-
-export interface FishingActionPayload {
-  action: FishingAction;
-  actionToken: string | number;
-  data: {
-    cards: number[];
-    nodeId: string;
-    /** Grove offering tier: 1 = 1x Cores, 2 = 2x, 3 = 4x. 0 on classic ponds. */
-    tierId: number;
-    /** Lure position, sent with every card play rather than as its own action */
-    focusPoint: number[];
-    itemId: number;
-    slotIndex: number;
-  };
-}
-
 export interface FishingActionResponse {
   success: boolean;
   message?: string;
@@ -648,24 +626,6 @@ export interface WireFishingActionResponse extends Omit<FishingActionResponse, "
   };
 }
 
-export interface MarketListing {
-  docId: string;
-  ID_CID: string;
-  OWNER_CID: string;
-  GAME_ITEM_ID_CID: number;
-  /** Price per unit in wei */
-  ETH_MINT_PRICE_CID: number;
-  /** Units still available on this listing */
-  UINT256_CID: number;
-  /** Units originally listed */
-  EXPORT_AMOUNT_CID: number;
-  TIMESTAMP_CID: number;
-}
-
-export interface MarketListingsResponse {
-  entities: MarketListing[];
-}
-
 export type DungeonAction =
   | "start_run"
   | "rock"
@@ -683,17 +643,3 @@ export type DungeonAction =
   | "path_two"
   | "path_three"
   | "use_item";
-
-export interface DungeonActionPayload {
-  action: DungeonAction;
-  actionToken: string | number;
-  dungeonId: number;
-  data: {
-    consumables: unknown[];
-    itemId: number;
-    expectedAmount: number;
-    index: number;
-    isJuiced: boolean;
-    gearInstanceIds: string[];
-  };
-}

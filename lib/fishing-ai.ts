@@ -1,6 +1,6 @@
 import type { FishingCard } from "./types";
 
-/* ─── Grid Layout ─────────────────────────────────────────────
+/* Grid Layout
    Cells are numbered left-to-right, top-to-bottom, starting at 1.
    For the classic 3x3 pond:
    1 2 3
@@ -13,8 +13,8 @@ import type { FishingCard } from "./types";
 
    The Awakening's Dendren Grove pond is larger than 3x3, so every
    function here takes the grid dimensions rather than assuming 9 cells.
-   The Grove also abandons board addressing entirely — see pickGroveMove.
-   ──────────────────────────────────────────────────────────── */
+   The Grove also abandons board addressing entirely; see pickGroveMove.
+*/
 
 export interface GridDims {
   cols: number;
@@ -156,8 +156,6 @@ function isCrossCell(cell: number, grid: GridDims): boolean {
   const c = cellCol(cell, grid);
   return middles(grid.rows).includes(r) || middles(grid.cols).includes(c);
 }
-
-/* ─── Movement Pattern Detection ──────────────────────────── */
 
 // Fish follow one of 3 deterministic patterns per encounter:
 // 1. Orthogonal: moves 1 cell up/down/left/right (never diagonal)
@@ -301,19 +299,6 @@ export function predictNextPositionsWeighted(
     .sort((a, b) => b.p - a.p);
 }
 
-/**
- * Back-compat wrapper: predicted cells sorted by likelihood (no weights).
- */
-export function predictNextPositions(
-  currentCell: number,
-  previousCell: number,
-  grid: GridDims = DEFAULT_GRID,
-): number[] {
-  return predictNextPositionsWeighted(currentCell, previousCell, grid).map((e) => e.cell);
-}
-
-/* ─── Card Scoring ─────────────────────────────────────────── */
-
 /** Mana is the cast's limiting resource — trade ~this much damage per mana */
 const MANA_WEIGHT = 0.35;
 
@@ -414,8 +399,6 @@ export function scoreHand(
   });
 }
 
-/* ─── Main Exports ─────────────────────────────────────────── */
-
 /**
  * Pick the best card from hand to play.
  *
@@ -466,29 +449,7 @@ export function shouldRedraw(
   return scores.every((s) => s.pHit < 0.2);
 }
 
-/**
- * Analyze what fraction of the pond is covered by the current hand.
- */
-export function handCoverage(
-  hand: number[],
-  deckCardData: FishingCard[],
-  grid: GridDims = DEFAULT_GRID
-): { coveredPositions: number[]; coverage: number } {
-  const cardLookup = new Map<number, FishingCard>();
-  for (const c of deckCardData) cardLookup.set(c.id, c);
-
-  const covered = new Set<number>();
-  for (const cardId of hand) {
-    const card = cardLookup.get(cardId);
-    if (!card) continue;
-    for (const z of card.hitZones) covered.add(z);
-  }
-
-  const coveredPositions = Array.from(covered).sort((a, b) => a - b);
-  return { coveredPositions, coverage: coveredPositions.length / (grid.cols * grid.rows) };
-}
-
-/* ─── Dendren Grove: lure-anchored play ───────────────────────
+/* Dendren Grove: lure-anchored play
    The Grove is a different game from the classic ponds and does not share
    their coordinate model. Verified from live casts on 2026-08-10:
 
@@ -503,7 +464,7 @@ export function handCoverage(
 
    Everything here is gated on focusMechanicEnabled so the classic ponds keep
    their existing board-cell path untouched.
-   ──────────────────────────────────────────────────────────── */
+*/
 
 /** Offset from the lure to a 1-9 card zone, or null when out of reach. */
 export function focusZone(pos: number[], focus: number[]): number | null {

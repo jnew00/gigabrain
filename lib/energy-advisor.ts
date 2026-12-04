@@ -14,7 +14,7 @@
 
 import { findDungeonInfo, isAwakeningActive, AWAKENING } from "./game-data";
 
-export interface AdvisorDungeon {
+interface AdvisorDungeon {
   dungeonId: number;
   name: string;
   energyCost: number;
@@ -64,7 +64,7 @@ export interface AdvisorInput {
 }
 
 /** One pond's share of the shared cast pool. */
-export interface AdvisorCastPlan {
+interface AdvisorCastPlan {
   pondId: number;
   nodeId: string;
   casts: number;

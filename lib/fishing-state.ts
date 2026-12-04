@@ -35,11 +35,11 @@ export function normalizeCaughtFish(
   return { ...rest, currencyEarned: seaweedEarned ?? 0 };
 }
 
-export function normalizeGameData(wire: WireFishingGameData): FishingGameData {
+function normalizeGameData(wire: WireFishingGameData): FishingGameData {
   return { ...wire, caughtFish: normalizeCaughtFish(wire.caughtFish) };
 }
 
-export function normalizeGameDoc(wire: WireFishingGameDoc): FishingGameDoc {
+function normalizeGameDoc(wire: WireFishingGameDoc): FishingGameDoc {
   // `data` is absent on a freshly created doc the server has not filled in yet.
   return {
     ...wire,
@@ -95,8 +95,6 @@ export function normalizeActionResponse(
   };
 }
 
-/* ─── Reading the pond off a game ──────────────────────────── */
-
 /**
  * Which cast node a game is being played on.
  *
@@ -111,8 +109,6 @@ export function nodeIdForGame(
   const id = game?.ID_CID;
   return typeof id === "string" && id.length > 0 ? id : undefined;
 }
-
-/* ─── Is a catch still owed? ───────────────────────────────── */
 
 /**
  * The spells a finished game still owes the player, or null if it owes nothing.

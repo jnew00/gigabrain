@@ -74,7 +74,7 @@ export function effectsFor(
  * a new effect the game adds should show up as itself, not vanish from a
  * suggestion whose whole value is saying what the piece does.
  */
-export function describeEffect(effect: GearEffect): string {
+function describeEffect(effect: GearEffect): string {
   const NAMES: Record<string, string> = {
     IncreaseDamage_Sword: "Sword damage",
     IncreaseDamage_Shield: "Shield damage",
@@ -141,7 +141,7 @@ export interface OwnedGear extends GearInstanceRepairState {
   RARITY_CID?: number;
 }
 
-export type SuggestionKind =
+type SuggestionKind =
   /** The slot is filled with a piece that cannot be repaired or restored. */
   | "replace-dead"
   /** The slot is empty. */

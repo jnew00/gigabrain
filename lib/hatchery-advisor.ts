@@ -32,7 +32,7 @@ import {
   type HatcheryConfig,
 } from "./hatchery";
 
-export interface Feed {
+interface Feed {
   itemId: number;
   name: string;
   stat: EggStat;
@@ -78,7 +78,7 @@ export interface EggPlan {
   raw: unknown;
 }
 
-export interface CraftSuggestion {
+interface CraftSuggestion {
   recipeId: string;
   /** What the trade mints */
   itemId: number;

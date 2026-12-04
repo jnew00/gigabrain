@@ -29,7 +29,7 @@
 import type { SkillTree, SkillProgressEntity, SkillStat } from "./types";
 import { pondForCurrencyItem, type PondDef } from "./ponds";
 
-export interface SkillUpgradeRec {
+interface SkillUpgradeRec {
   skillId: number;
   statId: number;
   treeName: string;
@@ -40,7 +40,7 @@ export interface SkillUpgradeRec {
   reason: string;
 }
 
-export interface RespecFlag {
+interface RespecFlag {
   treeName: string;
   note: string;
 }

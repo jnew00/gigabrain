@@ -81,7 +81,7 @@ export interface GearPiece {
   REPAIR_COUNT_CID?: number;
 }
 
-export interface LoadoutEntry {
+interface LoadoutEntry {
   docId: string;
   name: string;
   slot: number;
@@ -154,7 +154,7 @@ export function buildLoadout(
   return [...bySlot.values()].sort((a, b) => a.slot - b.slot);
 }
 
-export type LoadoutWarningKind =
+type LoadoutWarningKind =
   | "woods-slot-empty"
   | "slot-empty-with-bench"
   | "equipped-dead"

@@ -185,8 +185,6 @@ export function pondForCurrencyItem(itemId: number | undefined): PondDef | undef
   return PONDS.find((p) => p.currencyItemId === itemId);
 }
 
-/* ─── Daily cast pool ──────────────────────────────────────── */
-
 /**
  * The shape the state endpoint returns per-pond cast counters in.
  *
@@ -326,8 +324,6 @@ export function isDailyCapError(message: string | null | undefined): boolean {
   if (!message) return false;
   return /max runs|reached max|daily limit|no runs left|max casts/i.test(message);
 }
-
-/* ─── Entry tiers ──────────────────────────────────────────── */
 
 /**
  * A pond's offering tiers, as returned in `pondEntryTiers`.

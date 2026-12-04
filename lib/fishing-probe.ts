@@ -19,7 +19,7 @@ import { predictGroveCoords } from "./fishing-ai";
 
 const FLAG = "giga-probe-fishing";
 
-export interface FishProbeRow {
+interface FishProbeRow {
   /** The route the server says the fish is following this cast. */
   patternIndex: number | null;
   gridSize: number;
@@ -69,7 +69,7 @@ declare global {
   var __gigaFishProbe: FishProbeApi | undefined;
 }
 
-export function fishProbeEnabled(): boolean {
+function fishProbeEnabled(): boolean {
   if (typeof window === "undefined") return false;
   try {
     return localStorage.getItem(FLAG) === "1";

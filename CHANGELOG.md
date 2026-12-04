@@ -30,6 +30,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Run history counted wins inconsistently and orphaned rows when wallet address
   casing changed.
 
+### Security
+- Next.js 16.5.0, wallet dependencies updated, and overrides for patched
+  `ws`, `fflate` and `uuid` releases.
+
 ## [0.1.0] - 2026-08-08
 ### Added
 - Initial public release: Run Plan daily automation, auto-battler, fishing AI,

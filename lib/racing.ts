@@ -24,13 +24,10 @@ export function raceUrl(raceId: number): string {
 }
 
 // Race phases, from the numeric `phase` on each race and its `phaseName`.
-export const PHASE = { OPEN: 1, RUNNING: 2, RESOLVED: 3, CANCELLED: 4 } as const;
+const PHASE = { OPEN: 1, RUNNING: 2, RESOLVED: 3, CANCELLED: 4 } as const;
 
 /** Dueling unlocks for a Gigling at this many career races (docs, Sep 2026). */
 export const DUEL_UNLOCK_RACES = 40;
-
-/** Daily race caps from the docs, used only when the server omits its own. */
-export const DAILY_RACES = { base: 2, juiced: 3 } as const;
 
 /**
  * ELO a Gigling starts from. The observed field on 2026-09-23 averaged 1500.7
@@ -53,14 +50,14 @@ export const ELO_SCALE = 0.00973;
 export type Stat = "start" | "speed" | "stamina" | "finish";
 export const STATS: Stat[] = ["start", "speed", "stamina", "finish"];
 
-export interface StatRange {
+interface StatRange {
   min: number;
   max: number;
   /** How many times this stat has been revealed. Ranges close as it grows. */
   reveals: number;
 }
 
-export interface Trait {
+interface Trait {
   /** Null while the trait itself is still hidden; its tier may show first. */
   id: string | null;
   name: string;
@@ -244,7 +241,7 @@ export function statProfile(pet: RacingPet): { label: string; detail: string } |
   return { label: "Balanced", detail };
 }
 
-export interface RaceEntry {
+interface RaceEntry {
   petId: number;
   owner: string;
 }

@@ -8,13 +8,9 @@ import {
   getPondYields as dbGetPondYields,
 } from "@/lib/run-db";
 
-/* ─── Validation helpers ─────────────────────────────── */
-
 function isPositiveInt(n: unknown): n is number {
   return typeof n === "number" && Number.isInteger(n) && n >= 0;
 }
-
-/* ─── Run History ─────────────────────────────────────── */
 
 export async function recordRunAction(
   dungeonName: string,
@@ -57,8 +53,6 @@ export async function getDungeonPerformanceAction(userAddress: string, yieldItem
   }
   return dbGetDungeonPerformance(userAddress, yieldItemId);
 }
-
-/* ─── Cast History ────────────────────────────────────── */
 
 /**
  * Record one cast and what it paid out.
@@ -103,8 +97,6 @@ export async function getPondYieldsAction(userAddress: string, yieldItemId?: num
   }
   return dbGetPondYields(userAddress, yieldItemId);
 }
-
-/* ─── Auth ────────────────────────────────────────────── */
 
 /**
  * Authenticate with Gigaverse using a wallet signature.

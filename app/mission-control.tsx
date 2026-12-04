@@ -25,8 +25,6 @@ import { buildRecommendation } from "@/lib/energy-advisor";
 import type { AdvisorResult } from "@/lib/energy-advisor";
 
 
-/* ─── Constants ────────────────────────────────────────────── */
-
 // Every castable node across every open pond. Event ponds fall out of this on
 // their own end date, so nothing here needs an isAwakeningActive() check.
 const CAST_NODES = openCastNodes();
@@ -61,8 +59,6 @@ function formatRecipeLoot(
   }
   return parts;
 }
-
-/* ─── Types ────────────────────────────────────────────────── */
 
 export interface MissionControlProps {
   giga: ReturnType<typeof useGigaverse>;
@@ -153,8 +149,6 @@ interface ExecutionStep {
   /** One-line form for the compact plan preview. Falls back to `detail`. */
   brief?: string;
 }
-
-/* ─── Helpers ──────────────────────────────────────────────── */
 
 function loadPresets(): Preset[] {
   try {
@@ -368,8 +362,6 @@ function loadLastRun(): string | null {
     return null;
   }
 }
-
-/* ─── Component ────────────────────────────────────────────── */
 
 export function MissionControlPage({ giga, addLog, handleVote, hasVoted, refreshRunStats, racing }: MissionControlProps) {
   const gigaRef = useRef(giga);
@@ -721,8 +713,6 @@ export function MissionControlPage({ giga, addLog, handleVote, hasVoted, refresh
       saveLastAlloc({ dungeonAllocs, fishingAllocs, freeActions });
     }
   }, [dungeonAllocs, fishingAllocs, freeActions]);
-
-  /* ─── Energy Advisor ────────────────────────────────────── */
 
   // Per-dungeon run history (last 30 days) for performance-aware advice.
   // `avg_item_amount` is the event Core drop per run, which is what lets the
@@ -1090,8 +1080,6 @@ export function MissionControlPage({ giga, addLog, handleVote, hasVoted, refresh
     if (adjustSection === "merchant" && merchantDeals.length === 0) setAdjustSection("energy");
   }, [adjustSection, merchantDeals.length]);
 
-  /* ─── Stepper helpers ────────────────────────────────────── */
-
   const adjustDungeon = (idx: number, delta: number) => {
     setDungeonAllocs((prev) => {
       const next = [...prev];
@@ -1181,8 +1169,6 @@ export function MissionControlPage({ giga, addLog, handleVote, hasVoted, refresh
     });
   };
 
-  /* ─── Preset handlers ───────────────────────────────────── */
-
   const savePreset = () => {
     if (!presetName.trim()) return;
     const preset: Preset = {
@@ -1226,8 +1212,6 @@ export function MissionControlPage({ giga, addLog, handleVote, hasVoted, refresh
     setPresets(updated);
     savePresets(updated);
   };
-
-  /* ─── Execution Engine ──────────────────────────────────── */
 
   const updateStep = useCallback((id: string, update: Partial<ExecutionStep>) => {
     setSteps((prev) => {
@@ -2580,8 +2564,6 @@ export function MissionControlPage({ giga, addLog, handleVote, hasVoted, refresh
     addLog("[MC] stopping after current action...");
   };
 
-  /* ─── Run ───────────────────────────────────────────────── */
-
   /**
    * Run Plan goes straight to running.
    *
@@ -2618,8 +2600,6 @@ export function MissionControlPage({ giga, addLog, handleVote, hasVoted, refresh
     if (!adjusting) return;
     return trapFocus(adjustRef.current, () => setAdjusting(false));
   }, [adjusting]);
-
-  /* ─── Render ─────────────────────────────────────────────── */
 
   // Steps and activity are separate blocks, not one, because the run modal
   // gives them separate scroll panes. Rolled together they shared a scroll

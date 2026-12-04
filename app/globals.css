@@ -63,8 +63,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ─── Animations ─────────────────────────────────────────── */
-
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
@@ -119,8 +117,6 @@ body {
   100% { border-color: var(--border); box-shadow: none; }
 }
 
-/* ─── Button system ─────────────────────────────────────── */
-
 .btn-press {
   transition: transform 80ms ease, box-shadow 80ms ease, background 150ms ease, border-color 150ms ease;
 }
@@ -159,8 +155,6 @@ body {
   }
 }
 
-/* ─── Screen-reader-only text ───────────────────────────── */
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -173,8 +167,6 @@ body {
   border: 0;
 }
 
-/* ─── Card surface ──────────────────────────────────────── */
-
 .card {
   background: var(--bg-raised);
   border: 1px solid var(--border);
@@ -184,8 +176,6 @@ body {
 .card:hover {
   border-color: var(--border-lite);
 }
-
-/* ─── Disclosure sections ───────────────────────────────── */
 
 /* A summary laid out with flex stops being a list-item, which takes the
    native triangle with it and leaves a header that opens on click with
@@ -203,15 +193,11 @@ details[open] > summary .disclosure-chevron {
   transform: rotate(90deg);
 }
 
-/* ─── Scrollbar ─────────────────────────────────────────── */
-
 .log-area { scrollbar-width: thin; scrollbar-color: var(--border-lite) transparent; }
 .log-area::-webkit-scrollbar { width: 4px; }
 .log-area::-webkit-scrollbar-track { background: transparent; }
 .log-area::-webkit-scrollbar-thumb { background: var(--border-lite); border-radius: 4px; }
 .log-area::-webkit-scrollbar-thumb:hover { background: var(--text-faint); }
-
-/* ─── Run modal ─────────────────────────────────────────── */
 
 /* One shape, because there is one state: the run. The review step it used to
    narrow itself for is gone — the plan card behind the button already lists
@@ -261,12 +247,8 @@ details[open] > summary .disclosure-chevron {
   }
 }
 
-/* ─── Selection ─────────────────────────────────────────── */
-
 ::selection { background: var(--orange); color: var(--bg); }
 textarea::placeholder { color: var(--text-faint); }
-
-/* ─── Focus ─────────────────────────────────────────────── */
 
 :focus-visible {
   outline: 2px solid var(--orange);
@@ -281,14 +263,10 @@ input:focus-visible {
   box-shadow: 0 0 0 3px var(--orange-glow);
 }
 
-/* ─── Glow utilities ────────────────────────────────────── */
-
 .glow-orange { box-shadow: 0 0 20px var(--orange-glow), inset 0 1px 0 rgba(255,255,255,0.03); }
 .glow-green { box-shadow: 0 0 20px var(--green-glow); }
 .glow-red { box-shadow: 0 0 20px var(--red-glow); }
 .glow-gold { box-shadow: 0 0 20px var(--gold-glow); }
-
-/* ─── Vital bar gradient ────────────────────────────────── */
 
 .bar-hp {
   background: linear-gradient(90deg, var(--green-dim), var(--green));
@@ -299,8 +277,6 @@ input:focus-visible {
 .bar-energy {
   background: linear-gradient(90deg, var(--orange-dim), var(--orange));
 }
-
-/* ─── Flyout panel ─────────────────────────────────────── */
 
 @keyframes flyout-slide-in {
   from { transform: translateX(-100%); opacity: 0; }
@@ -320,8 +296,6 @@ input:focus-visible {
   animation: flyout-backdrop-in 0.2s ease both;
 }
 
-/* ─── Fishing page columns ─────────────────────────────── */
-
 .fishing-grid {
   grid-template-columns: 1fr 1fr;
 }
@@ -330,8 +304,6 @@ input:focus-visible {
     grid-template-columns: 1fr;
   }
 }
-
-/* ─── Mobile layout ────────────────────────────────────── */
 
 @media (max-width: 767px) {
   /* Header: compact on mobile */
@@ -399,13 +371,9 @@ input:focus-visible {
   }
 }
 
-/* ─── Tablet tweaks ────────────────────────────────────── */
-
 @media (min-width: 768px) and (max-width: 1023px) {
   .hud-detail-secondary { display: none !important; }
 }
-
-/* ─── Reduced motion ───────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

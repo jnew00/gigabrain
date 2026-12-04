@@ -111,7 +111,6 @@ const BAR_GRADIENTS: Record<string, string> = {
   energy: "linear-gradient(90deg, var(--orange-dim), var(--orange))",
 };
 
-/* ─── Vital bar ──────────────────────────────────────────── */
 function VitalBar({ current, max, color, gradient, thin, label }: {
   current: number; max: number; color: string; gradient?: string; thin?: boolean; label?: string;
 }) {
@@ -142,7 +141,6 @@ function VitalBar({ current, max, color, gradient, thin, label }: {
   );
 }
 
-/* ─── Fighter panel ──────────────────────────────────────── */
 function FighterPanel({ fighter, name, isEnemy }: { fighter: Player; name?: string; isEnemy?: boolean }) {
   const isDead = fighter.health.current <= 0;
   const lastMoveColor = fighter.lastMove ? MOVE_COLORS[fighter.lastMove as string] : undefined;
@@ -215,7 +213,6 @@ function FighterPanel({ fighter, name, isEnemy }: { fighter: Player; name?: stri
   );
 }
 
-/* ─── Stat pill ──────────────────────────────────────────── */
 function StatPill({ label, value, color }: { label: string; value: string | number; color?: string }) {
   return (
     <div className="flex items-center gap-1.5 text-[11px]">
@@ -225,7 +222,6 @@ function StatPill({ label, value, color }: { label: string; value: string | numb
   );
 }
 
-/* ─── Stats Page ──────────────────────────────────────────── */
 function StatsPage({ runStats, enemyNames, itemInfo }: {
   runStats: { totalRuns: number; wins: number; losses: number; avgRooms: number; totalItems: Record<string, { name: string; amount: number }> } | null;
   enemyNames: Record<string, { name: string; stats?: number[] }>;
@@ -340,8 +336,6 @@ function StatsPage({ runStats, enemyNames, itemInfo }: {
     </div>
   );
 }
-
-/* ─── ROMs Page ───────────────────────────────────────────── */
 
 function RomsPage({ roms, onClaimRom, onConvertToDust, onRefresh, loading, addLog }: {
   roms: RomEntity[];
@@ -576,7 +570,6 @@ function RomsPage({ roms, onClaimRom, onConvertToDust, onRefresh, loading, addLo
   );
 }
 
-/* ─── Main ────────────────────────────────────────────────── */
 export default function Home() {
   const giga = useGigaverse();
   const { isConnected: walletConnected, address: walletAddress } = useAccount();
@@ -1267,7 +1260,6 @@ export default function Home() {
     return { runsUsed, runsMax, castsToday, maxCasts, allDone };
   }, [giga.dungeonToday, giga.fishingState, eng?.isPlayerJuiced, worldBadge, hasVoted]);
 
-  /* ─── Restoring session ──────────────────────────────── */
   if (giga.restoringSession) {
     return (
       <main className="min-h-screen flex items-center justify-center">
@@ -1278,7 +1270,6 @@ export default function Home() {
     );
   }
 
-  /* ─── Login ─────────────────────────────────────────── */
   if (!connected) {
     return (
       <main className="min-h-screen flex items-center justify-center p-5" style={{ background: `radial-gradient(ellipse at 50% 30%, rgba(232,134,58,0.06) 0%, var(--bg) 70%)` }}>
@@ -1408,8 +1399,6 @@ export default function Home() {
       </main>
     );
   }
-
-  /* ─── Dashboard (HUD + Icon Rail + Flyout layout) ──── */
 
   // Helper: get enemy display name from entity
   const currentEnemyName = entity
@@ -2730,8 +2719,6 @@ export default function Home() {
   );
 }
 
-/* ─── Fishing Page ──────────────────────────────────────── */
-
 // Every castable node across every open pond, all drawing on one daily pool.
 // Only the classic pond's nodes have a live `nodeNEnergy` field in the state
 // response; the rest price from the pond table.
@@ -3806,8 +3793,6 @@ function FishingPage({ giga, addLog }: {
   );
 }
 
-/* ─── Shared pieces ──────────────────────────────────────── */
-
 /** The one way "recommended" is spelled across the app */
 function RecBadge() {
   return (
@@ -3847,8 +3832,6 @@ function LogFeed({ entries, emptyText, fade }: {
     </>
   );
 }
-
-/* ─── World Page (Pots & Chests) ──────────────────────────── */
 
 function WorldPage({ giga, addLog, eng }: {
   giga: ReturnType<typeof useGigaverse>;

@@ -71,8 +71,6 @@ async function ensureTables() {
   initialized = true;
 }
 
-/* ─── Run History ─────────────────────────────────────── */
-
 export interface RunHistoryRow {
   id: number;
   dungeon_name: string;
@@ -184,8 +182,6 @@ export async function getDungeonPerformance(
     return { ...p, avg_item_amount: t && t.runs > 0 ? t.total / t.runs : null };
   });
 }
-
-/* ─── Cast History ────────────────────────────────────── */
 
 export async function insertCast(
   pondId: number,

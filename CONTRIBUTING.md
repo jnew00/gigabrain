@@ -29,7 +29,7 @@ npm run build
 npm test
 ```
 
-All three must pass. CI runs lint and build.
+All three must pass; CI runs the same three.
 
 ## Commit style
 

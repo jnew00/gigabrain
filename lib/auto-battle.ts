@@ -42,8 +42,6 @@ export const MOVE_LABELS: Record<string, string> = {
   scissor: "Spell",
 };
 
-/* ─── Scoring ──────────────────────────────────────────────── */
-
 export function evaluateState(state: DungeonActionResponse): number {
   const run = state.data?.run;
   const entity = state.data?.entity;
@@ -65,8 +63,6 @@ export function evaluateState(state: DungeonActionResponse): number {
 
   return enemiesDefeated + hpRatio * 2 + armorRatio + top2Synergy - spamPenalties * 0.3;
 }
-
-/* ─── DP combat move selection (4-round lookahead) ───────── */
 
 // Beats map: what move beats what (winner → loser)
 const BEATS: Record<CombatMove, CombatMove> = {
@@ -280,8 +276,6 @@ function pickSmartCombatMove(
   return { move: bestMove, reason: bestReason };
 }
 
-/* ─── Loot scoring ────────────────────────────────────────── */
-
 // Rarity multipliers: higher rarity boons give bigger stat values, so weight them
 const RARITY_WEIGHT: Record<number, number> = {
   0: 1.0,  // common (gray)
@@ -379,8 +373,6 @@ function scoreLoot(state: DungeonActionResponse, loot: LootOption): number {
 
   return score;
 }
-
-/* ─── Awakening: reward and enemy path selection ──────────── */
 
 /**
  * Score one reward option: its boon, discounted by how much run is left to
@@ -505,8 +497,6 @@ function pickEnemyPath(
   }
   return safestIdx;
 }
-
-/* ─── Main exports ─────────────────────────────────────────── */
 
 export function pickBestAction(
   state: DungeonActionResponse,
