@@ -58,10 +58,22 @@ const ALLOWED_PREFIXES = [
   "/api/pets/hatchery/",
 ];
 
-function isEndpointAllowed(endpoint: string): boolean {
-  const path = endpoint.split("?")[0];
-  if (ALLOWED_EXACT.has(path)) return true;
-  return ALLOWED_PREFIXES.some((prefix) => path.startsWith(prefix));
+// Match against the path fetch will request, not the raw string: the URL
+// parser resolves "../" and "%2e%2e/" segments, so "/api/account/../../x"
+// passes a prefix check on the raw string but fetches "/x". Encoded slashes
+// and backslashes are refused because the upstream server may decode them.
+function resolveAllowedUrl(endpoint: string): URL | null {
+  let url: URL;
+  try {
+    url = new URL(endpoint, BASE_URL);
+  } catch {
+    return null;
+  }
+  if (url.origin !== BASE_URL) return null;
+  const path = url.pathname;
+  if (/%2f|%5c|\\/i.test(path)) return null;
+  if (ALLOWED_EXACT.has(path)) return url;
+  return ALLOWED_PREFIXES.some((prefix) => path.startsWith(prefix)) ? url : null;
 }
 
 export async function POST(req: NextRequest) {
@@ -81,7 +93,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Method not allowed" }, { status: 405 });
     }
 
-    if (!isEndpointAllowed(endpoint)) {
+    const url = resolveAllowedUrl(endpoint);
+    if (!url) {
       return NextResponse.json({ error: "Endpoint not allowed" }, { status: 403 });
     }
 
@@ -98,11 +111,12 @@ export async function POST(req: NextRequest) {
       fetchOpts.body = JSON.stringify(body);
     }
 
-    const res = await fetch(`${BASE_URL}${endpoint}`, fetchOpts);
+    const res = await fetch(url, fetchOpts);
     const text = await res.text();
 
     if (res.status >= 400) {
-      console.error(`[PROXY ${res.status}] ${method} ${endpoint}`, { body, response: text.slice(0, 300) });
+      // Constant format string: endpoint is caller input and may contain "%s".
+      console.error("[PROXY %d] %s %s", res.status, method, endpoint, { body, response: text.slice(0, 300) });
     }
 
 
