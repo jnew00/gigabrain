@@ -14,7 +14,7 @@ labels: bug
 
 **Network capture (if API-related)**
 
-The Gigaverse API is reverse-engineered — a DevTools network capture of the failing request/response (redact your token) is the most useful thing you can attach.
+The Gigaverse API is reverse-engineered, so a DevTools network capture of the failing request/response (redact your token) is the most useful thing you can attach.
 
 **Environment**
 

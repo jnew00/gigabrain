@@ -37,8 +37,6 @@ async function apiFetch<T>(
   return res.json() as Promise<T>;
 }
 
-// ─── GET endpoints ─────────────────────────────────────────────
-
 export function getUserMe(token: string) {
   return apiFetch<UserMeResponse>("/api/user/me", token);
 }
@@ -130,8 +128,6 @@ export function getFishingCards(token: string) {
 export function getItemListings(token: string, itemId: number) {
   return apiFetch<MarketListingsResponse>(`/api/marketplace/item/listing/item/${itemId}`, token);
 }
-
-// ─── POST endpoints ────────────────────────────────────────────
 
 export function dungeonAction(
   token: string,

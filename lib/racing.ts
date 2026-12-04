@@ -244,8 +244,6 @@ export function statProfile(pet: RacingPet): { label: string; detail: string } |
   return { label: "Balanced", detail };
 }
 
-// ─── Races ─────────────────────────────────────────────────────
-
 export interface RaceEntry {
   petId: number;
   owner: string;
@@ -337,8 +335,6 @@ export function joinableRaces(races: OpenRace[], address: string): OpenRace[] {
     return true;
   });
 }
-
-// ─── Odds ──────────────────────────────────────────────────────
 
 /**
  * Finish-position odds for every runner, from ELO alone.

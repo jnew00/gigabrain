@@ -542,7 +542,7 @@ crafting incubation materials needs no new API surface.
 faction** — 5 for that faction's first influence, +1 for each subsequent one —
 so it resets when you switch factions:
 
-- 20 influences on one named faction: 5+6+…+24 = **290 dust**
+- 20 influences on one named faction: 5+6+...+24 = **290 dust**
 - 20 influences spread over all seven: **119 dust**, same guarantee, random faction
 
 **Eggspeditors** set Progress to 100 and raise Quality to a floor if it is below

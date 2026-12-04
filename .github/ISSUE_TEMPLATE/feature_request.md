@@ -10,4 +10,4 @@ labels: enhancement
 
 **If it needs a new API endpoint**
 
-Include a captured request (URL + JSON payload, token redacted) if you have one — that's usually the whole job.
+Include a captured request (URL + JSON payload, token redacted) if you have one. That's usually the whole job.

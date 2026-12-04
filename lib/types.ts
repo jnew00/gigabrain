@@ -2,8 +2,6 @@
 
 import type { PondEntryTier } from "./ponds";
 
-// ─── Player / Combat ───────────────────────────────────────────
-
 export interface MoveStats {
   startingATK: number;
   startingDEF: number;
@@ -164,8 +162,6 @@ export interface DungeonEntity {
   updatedAt: string;
 }
 
-// ─── API Responses ─────────────────────────────────────────────
-
 export interface DungeonActionResponse {
   success: boolean;
   message: string;
@@ -309,8 +305,6 @@ export interface AccountResponse {
   checkpointProgress: unknown[];
 }
 
-// ─── Offchain Static ──────────────────────────────────────────
-
 export interface EnemyEntity {
   docId: string;
   ID_CID: string;
@@ -377,8 +371,6 @@ export interface OffchainStaticResponse {
   currentDay?: number;
 }
 
-// ─── Gear ─────────────────────────────────────────────────────
-
 export interface GearInstance {
   docId: string;
   GAME_ITEM_ID_CID: number;
@@ -395,7 +387,6 @@ export interface GearInstancesResponse {
   entities: GearInstance[];
 }
 
-// ─── Traveling Merchant (Hugis/Munis) ────────────────────────
 // Shape is best-effort — captured GET only; fields probed defensively
 
 export interface VendorListingEntity {
@@ -417,8 +408,6 @@ export interface VendorListingsResponse {
   entities?: VendorListingEntity[];
 }
 
-// ─── GigaJuice ────────────────────────────────────────────────
-
 export interface GigaJuiceData {
   isJuiced: boolean;
   juicedSeconds: number;
@@ -428,8 +417,6 @@ export interface GigaJuiceData {
 export interface GigaJuiceResponse {
   juiceData: GigaJuiceData;
 }
-
-// ─── Skills ───────────────────────────────────────────────────
 
 export interface SkillStat {
   id: number;
@@ -477,8 +464,6 @@ export interface ItemBalanceEntity {
 export interface ItemBalancesResponse {
   entities: ItemBalanceEntity[];
 }
-
-// ─── Fishing ──────────────────────────────────────────────────
 
 export interface FishingCard {
   id: number;
@@ -663,8 +648,6 @@ export interface WireFishingActionResponse extends Omit<FishingActionResponse, "
   };
 }
 
-// ─── Marketplace ──────────────────────────────────────────────
-
 export interface MarketListing {
   docId: string;
   ID_CID: string;
@@ -682,8 +665,6 @@ export interface MarketListing {
 export interface MarketListingsResponse {
   entities: MarketListing[];
 }
-
-// ─── Action Payloads ───────────────────────────────────────────
 
 export type DungeonAction =
   | "start_run"

@@ -14,4 +14,4 @@ Most valuable reports:
 - Proxy allowlist bypasses (reaching non-allowlisted endpoints or hosts)
 - Injection via game API responses rendered in the UI
 
-Out of scope: bugs in Gigaverse itself (report those to the Gigaverse team — responsibly, per their fair play rules).
+Out of scope: bugs in Gigaverse itself (report those to the Gigaverse team, responsibly, per their fair play rules).

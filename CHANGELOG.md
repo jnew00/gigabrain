@@ -15,6 +15,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Gigling per race, prices stakes races by expected ETH after fees, and warns
   before a Gigling retires. Racing lines also appear in the Mission Control
   advisor.
+- Awakening event support: Forbidden Woods and Dendren Grove in the battler,
+  fishing AI and energy planning, including reward phases, entry offerings,
+  juiced mode and the Grove's 4x4 lure-anchored casts.
+- Gear advisor that ranks what to craft from the game's recipe and effect
+  tables, and a loadout panel that reads what is equipped, including the
+  Forbidden Woods event slots.
+- Run modal reworked into a live haul pane and an action pane with a status bar.
+
+### Fixed
+- Hatchery trades, feeding and influence now call the real endpoints.
+- Fishing coordinates were transposed, and movement prediction now uses an even
+  spread over neighbours.
+- Run history counted wins inconsistently and orphaned rows when wallet address
+  casing changed.
 
 ## [0.1.0] - 2026-08-08
 ### Added
