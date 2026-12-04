@@ -111,7 +111,8 @@ export async function POST(req: NextRequest) {
       fetchOpts.body = JSON.stringify(body);
     }
 
-    const res = await fetch(url, fetchOpts);
+    // Rebuilt from the constant origin, so the host is fixed by construction.
+    const res = await fetch(`${BASE_URL}/${url.pathname.slice(1)}${url.search}`, fetchOpts);
     const text = await res.text();
 
     if (res.status >= 400) {
